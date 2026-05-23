@@ -3,48 +3,85 @@ import { IMGS } from "../data";
 export default function AboutPage({ navigate }) {
   return (
     <div style={{ paddingTop: 72 }}>
+
       {/* Hero */}
-      <div style={{ padding: "80px 24px 60px", background: "linear-gradient(135deg,#1a1106,#2d1f0a)", position: "relative", overflow: "hidden" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="about-hero-grid">
+      <div style={{
+        padding: "88px 32px 72px",
+        background: "#0D0B08",
+        position: "relative", overflow: "hidden",
+      }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }} className="about-hero-grid">
           <div style={{ position: "relative", zIndex: 1, animation: "fadeUp 0.7s ease-out both" }}>
-            <span className="section-label" style={{ background: "rgba(212,137,10,0.15)", borderColor: "rgba(212,137,10,0.3)" }}>🌿 Our Story</span>
-            <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(34px,4.5vw,58px)", fontWeight: 700, color: "#fff", marginBottom: 20, lineHeight: 1.15 }}>
-              Multan ki Mitti ki<br />
-              <span style={{ color: "#d4890a" }}>Kahani</span>
+            <span className="label-tag" style={{ background: "rgba(200,150,12,0.12)", borderColor: "rgba(200,150,12,0.25)" }}>
+              Our Story
+            </span>
+            <h1 style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(36px, 4.5vw, 56px)", fontWeight: 600,
+              color: "#fff", marginBottom: 20, lineHeight: 1.1,
+            }}>
+              From Multan's Soil<br />
+              <span style={{ color: "#C8960C", fontStyle: "italic" }}>To Your Table</span>
             </h1>
-            <p style={{ color: "#8a7155", fontSize: 15, lineHeight: 1.85, marginBottom: 16 }}>
-              2010 mein ek chhote se baghaat se shuru hui yeh kahani aaj Pakistan ke behtareen mango exporters mein shamil hai. Hamare walid ne yeh khwaab dekha tha ke Multan ke aam duniya tak pahunchein — aaj hum woh khwaab poora kar rahe hain.
+            <div style={{ width: 48, height: 2, background: "#C8960C", marginBottom: 24 }} />
+            <p style={{ color: "#4A3F30", fontSize: 15, lineHeight: 1.9, marginBottom: 18, fontWeight: 300 }}>
+              What began in 2010 as a modest family orchard in Multan has grown into one of Pakistan's most trusted mango farms. Our founder's vision was simple — to bring the authentic flavour of Multan's legendary mangoes to every corner of Pakistan, and eventually the world.
             </p>
-            <p style={{ color: "#6b5438", fontSize: 13, lineHeight: 1.85 }}>
-              Gulf, Europe aur UK mein hamare aam ki bohot demand hai. Lekin hamare liye sab se qeemati baat yeh hai ke har Pakistani ghar mein asli Multani aam ki khusuboo pahunche.
+            <p style={{ color: "#3A3020", fontSize: 13, lineHeight: 1.9, fontWeight: 300 }}>
+              Today, our mangoes reach customers in the Gulf, the United Kingdom, and across Europe. But our proudest achievement remains closer to home — delivering genuine, farm-fresh Multani mangoes to Pakistani households who know exactly what real quality tastes like.
             </p>
           </div>
-          <div style={{ borderRadius: 24, overflow: "hidden", boxShadow: "0 24px 60px rgba(0,0,0,0.45)", aspectRatio: "4/3", animation: "fadeUp 0.7s ease-out 0.2s both" }}>
+
+          <div style={{
+            borderRadius: 20, overflow: "hidden",
+            boxShadow: "0 24px 64px rgba(0,0,0,0.4)",
+            aspectRatio: "4/3",
+            animation: "fadeUp 0.7s ease-out 0.2s both",
+          }}>
             <img src={IMGS.orchard1} alt="Our Orchard" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
         </div>
-        <style>{`@media(max-width:768px){.about-hero-grid{grid-template-columns:1fr!important}}`}</style>
+        <style>{`@media(max-width:800px){.about-hero-grid{grid-template-columns:1fr!important}}`}</style>
       </div>
 
-      {/* How we grow */}
-      <section style={{ padding: "80px 24px", background: "#fdf8f0" }}>
-        <div style={{ maxWidth: 1280, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }} className="about-hero-grid">
-          <div style={{ borderRadius: 24, overflow: "hidden", boxShadow: "0 16px 48px rgba(0,0,0,0.1)", aspectRatio: "4/3" }}>
-            <img src={IMGS.orchard2} alt="Orchard rows" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {/* How We Grow */}
+      <section style={{ padding: "88px 32px", background: "#FAF7F2" }}>
+        <div style={{ maxWidth: 1280, margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 72, alignItems: "center" }} className="about-hero-grid">
+          <div style={{ borderRadius: 20, overflow: "hidden", boxShadow: "0 16px 48px rgba(13,11,8,0.10)", aspectRatio: "4/3" }}>
+            <img src={IMGS.orchard2} alt="Our Orchard Rows" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
           </div>
+
           <div>
-            <span className="section-label">🌱 Hamara Tareeqa Kaar</span>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(28px,3.5vw,44px)", fontWeight: 700, color: "#1a1106", marginBottom: 32 }}>Qudrat Ka Kaam</h2>
-            {[["🌿", "Chemical-Free Farming", "Hum koi bhi harmful chemicals use nahi karte. Hamare aam bilkul natural tareeqay se ugte hain — Multan ki mitti ka natural jaadu kaam karta hai."],
-              ["💧", "Proper Irrigation", "Multan ki zameen ko sahi miqdar mein pani milta hai — na zyada, na kam. Pani ki barakat se aam mein meethas aur khusuboo badhti hai."],
-              ["🌡️", "Climate Care", "Multan ka mausam mangoes ke liye perfect hai — yahan ke aam mein qudrati meethas zyada hoti hai jo kisi aur jagah nahi milti."],
-              ["📦", "Careful Harvesting", "Har aam hath se kheencha jata hai — machine se nahi. Iss liye quality guaranteed hai aur koi damage nahi hota."],
-            ].map(([ic, t, d]) => (
-              <div key={t} style={{ display: "flex", gap: 16, marginBottom: 24 }}>
-                <div style={{ width: 48, height: 48, borderRadius: 16, background: "linear-gradient(135deg,#fef3c7,#fde68a)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0 }}>{ic}</div>
+            <span className="label-tag">Our Approach</span>
+            <h2 style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(28px, 3.5vw, 44px)", fontWeight: 600,
+              color: "#1A1610", marginBottom: 16, lineHeight: 1.15,
+            }}>
+              The Way We Grow
+            </h2>
+            <div style={{ width: 48, height: 2, background: "#C8960C", marginBottom: 32 }} />
+
+            {[
+              ["🌿", "Chemical-Free Cultivation",  "We never use harmful pesticides or artificial ripening agents. Our mangoes grow the way nature intended — slowly, patiently, and with great care."],
+              ["💧", "Precision Irrigation",        "Multan's soil requires careful water management. Our irrigation system delivers the right amount at the right time, enhancing both sweetness and aroma."],
+              ["🌡️", "Climate Advantage",           "Multan's extreme summer heat creates the conditions that make our mangoes uniquely sweet. The region's soil and climate are simply unmatched."],
+              ["📦", "Hand-Picked Harvesting",       "Every mango is harvested by hand. No machines, no bruising. Our team inspects each fruit individually before it ever reaches a box."],
+            ].map(([icon, title, desc]) => (
+              <div key={title} style={{ display: "flex", gap: 16, marginBottom: 24 }}>
+                <div style={{
+                  width: 44, height: 44, borderRadius: 12,
+                  background: "rgba(200,150,12,0.10)",
+                  border: "1px solid rgba(200,150,12,0.15)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 20, flexShrink: 0,
+                }}>{icon}</div>
                 <div>
-                  <h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, fontWeight: 700, color: "#1a1106", marginBottom: 4 }}>{t}</h3>
-                  <p style={{ color: "#8a7155", fontSize: 13, lineHeight: 1.75 }}>{d}</p>
+                  <h3 style={{
+                    fontFamily: "'Cormorant Garamond', serif",
+                    fontSize: 17, fontWeight: 600, color: "#1A1610", marginBottom: 6,
+                  }}>{title}</h3>
+                  <p style={{ color: "#7A6A52", fontSize: 13, lineHeight: 1.8, fontWeight: 300 }}>{desc}</p>
                 </div>
               </div>
             ))}
@@ -53,24 +90,45 @@ export default function AboutPage({ navigate }) {
       </section>
 
       {/* Stats */}
-      <section style={{ padding: "80px 24px", background: "#fff" }}>
+      <section style={{ padding: "88px 32px", background: "#fff" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 56 }}>
-            <span className="section-label">📊 Hamare Nambars</span>
-            <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(28px,3.5vw,44px)", fontWeight: 700, color: "#1a1106" }}>Saaloon ki Mehnat</h2>
+            <span className="label-tag">By the Numbers</span>
+            <h2 style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(28px, 3.5vw, 44px)", fontWeight: 600, color: "#1A1610",
+            }}>
+              15 Years of Excellence
+            </h2>
+            <div style={{ width: 48, height: 2, background: "#C8960C", margin: "14px auto 0" }} />
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 24 }}>
-            {[["500+", "Khush Grahak", "Jo baar baar wapas aate hain"],
-              ["15+", "Saal Tajruba", "Baghaat mein mehnat ka"],
-              ["4", "Premium Varieties", "Export-quality aam ki"],
-              ["50+", "Ton Per Season", "Mangoes jo hum harvest karte hain"],
-            ].map(([n, t, d]) => (
-              <div key={t} style={{ padding: 28, borderRadius: 22, background: "#faf8f2", border: "1px solid #f0e8d8", textAlign: "center", transition: "all 0.3s ease", cursor: "default" }}
-                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-6px)"; e.currentTarget.style.boxShadow = "0 16px 40px rgba(0,0,0,0.08)"; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 44, fontWeight: 700, color: "#d4890a", lineHeight: 1 }}>{n}</div>
-                <h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, fontWeight: 700, color: "#1a1106", margin: "10px 0 6px" }}>{t}</h3>
-                <p style={{ fontSize: 12, color: "#8a7155" }}>{d}</p>
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
+            {[
+              ["500+",  "Satisfied Customers",    "Repeat buyers who order every season"],
+              ["15+",   "Years of Experience",    "Growing premium mangoes since 2010"],
+              ["4",     "Premium Varieties",      "Carefully selected, export-quality"],
+              ["50+",   "Tons Per Season",        "Harvested from our Multan orchards"],
+            ].map(([num, title, desc]) => (
+              <div key={title} style={{
+                padding: "30px 24px", borderRadius: 18,
+                background: "#FAF7F2",
+                border: "1px solid rgba(200,150,12,0.10)",
+                textAlign: "center",
+                transition: "all 0.3s ease", cursor: "default",
+              }}
+                onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-4px)"; e.currentTarget.style.boxShadow = "0 16px 40px rgba(13,11,8,0.08)"; }}
+                onMouseLeave={e => { e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}
+              >
+                <div style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: 46, fontWeight: 600, color: "#C8960C", lineHeight: 1,
+                }}>{num}</div>
+                <h3 style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: 17, fontWeight: 600, color: "#1A1610", margin: "12px 0 6px",
+                }}>{title}</h3>
+                <p style={{ fontSize: 12, color: "#7A6A52", fontWeight: 300 }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -78,11 +136,27 @@ export default function AboutPage({ navigate }) {
       </section>
 
       {/* CTA */}
-      <section style={{ padding: "64px 24px", textAlign: "center", background: "linear-gradient(135deg,#fdf6e3,#fef9ec)" }}>
-        <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(26px,3.5vw,40px)", fontWeight: 700, color: "#1a1106", marginBottom: 12 }}>Hamse Rabta Karein 🥭</h2>
-        <p style={{ color: "#8a7155", fontSize: 15, marginBottom: 28 }}>Order karein ya koi sawaal ho — hum hamesha available hain</p>
-        <button onClick={() => navigate("contact")} className="btn btn-gold">📞 Contact Karein</button>
+      <section style={{
+        padding: "72px 32px",
+        textAlign: "center",
+        background: "#FAF7F2",
+        borderTop: "1px solid rgba(200,150,12,0.12)",
+      }}>
+        <h2 style={{
+          fontFamily: "'Cormorant Garamond', serif",
+          fontSize: "clamp(26px, 3.5vw, 40px)", fontWeight: 600,
+          color: "#1A1610", marginBottom: 12,
+        }}>
+          Ready to Experience the Difference?
+        </h2>
+        <p style={{ color: "#7A6A52", fontSize: 14, marginBottom: 32, fontWeight: 300 }}>
+          Place your order today and receive fresh mangoes at your doorstep within 48 hours.
+        </p>
+        <button onClick={() => navigate("contact")} className="btn btn-primary">
+          Get in Touch
+        </button>
       </section>
+
     </div>
   );
 }

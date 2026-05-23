@@ -1,177 +1,134 @@
 export default function Footer({ navigate }) {
-  const go = (p) => {
-    navigate(p);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const go = (p) => { navigate(p); window.scrollTo({ top: 0, behavior: "smooth" }); };
+
   return (
-    <footer style={{ background: "#0a0701", padding: "60px 24px 32px" }}>
+    <footer style={{ background: "#0D0B08", padding: "64px 32px 32px" }}>
       <div style={{ maxWidth: 1280, margin: "0 auto" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))",
-            gap: 40,
-            paddingBottom: 40,
-            borderBottom: "1px solid rgba(255,255,255,0.06)",
-          }}
-        >
-          <div style={{ gridColumn: "span 2" }}>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 12,
-                marginBottom: 16,
-              }}
-            >
-              <span style={{ fontSize: 36 }}>🥭</span>
+
+        {/* Top grid */}
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "2fr 1fr 1fr 1.5fr",
+          gap: 48,
+          paddingBottom: 48,
+          borderBottom: "1px solid rgba(255,255,255,0.06)",
+        }} className="footer-grid">
+
+          {/* Brand */}
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18 }}>
+              <div style={{
+                width: 38, height: 38, borderRadius: 10,
+                background: "linear-gradient(135deg, #E8B84B, #C8960C)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 18,
+              }}>🥭</div>
               <div>
-                <div
-                  style={{
-                    fontFamily: "'Cormorant Garamond',serif",
-                    fontSize: 22,
-                    fontWeight: 700,
-                    color: "#fff",
-                  }}
-                >
-                  Multani Mangoes
-                </div>
-                <div
-                  style={{
-                    fontSize: 10,
-                    color: "#d4890a",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Premium Exports Since 2010
+                <div style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: 18, fontWeight: 600, color: "#fff",
+                }}>Multani Mangoes</div>
+                <div style={{ fontSize: 9, color: "#C8960C", letterSpacing: "0.14em", textTransform: "uppercase", marginTop: 2 }}>
+                  Premium Export Quality
                 </div>
               </div>
             </div>
-            <p
-              style={{
-                color: "#6b5438",
-                fontSize: 13,
-                lineHeight: 1.8,
-                maxWidth: 280,
-                marginBottom: 8,
-              }}
-            >
-              Multan ki mitti ki barkat — asli aam, direct baagh se aapke ghar
-              tak. Export quality, desi price.
+            <p style={{ color: "#4A3F30", fontSize: 13, lineHeight: 1.85, maxWidth: 260, marginBottom: 20 }}>
+              Pakistan's finest mangoes — grown in the fertile plains of Multan and delivered fresh to your doorstep. Export quality, direct from the farm.
             </p>
-            <p
-              style={{
-                color: "#4a3520",
-                fontSize: 13,
-                fontStyle: "italic",
-                fontFamily: "Georgia,serif",
-              }}
-            >
+            <p style={{ color: "#2A2218", fontSize: 12, fontFamily: "Georgia, serif", fontStyle: "italic", direction: "rtl", textAlign: "left" }}>
               ملتان کی مٹی کی خوشبو
             </p>
           </div>
 
+          {/* Pages */}
           <div>
-            <h4
-              style={{
-                fontSize: 10,
-                fontWeight: 800,
-                color: "#d4890a",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                marginBottom: 18,
-              }}
-            >
-              Pages
+            <h4 style={{ fontSize: 10, fontWeight: 600, color: "#C8960C", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 20 }}>
+              Navigation
             </h4>
-            {["home", "products", "gallery", "about", "contact"].map((p) => (
-              <button
-                key={p}
-                onClick={() => go(p)}
-                style={{
-                  display: "block",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  color: "#6b5438",
-                  fontSize: 13,
-                  padding: "5px 0",
-                  textTransform: "capitalize",
-                  fontFamily: "inherit",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#d4890a")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#6b5438")}
-              >
-                → {p.charAt(0).toUpperCase() + p.slice(1)}
-              </button>
+            {[["home", "Home"], ["products", "Products"], ["gallery", "Gallery"], ["about", "Our Story"], ["contact", "Contact"]].map(([id, label]) => (
+              <button key={id} onClick={() => go(id)} style={{
+                display: "block", background: "none", border: "none", cursor: "pointer",
+                color: "#4A3F30", fontSize: 13, padding: "5px 0",
+                fontFamily: "inherit", transition: "color 0.2s",
+                textAlign: "left",
+              }}
+                onMouseEnter={e => e.currentTarget.style.color = "#C8960C"}
+                onMouseLeave={e => e.currentTarget.style.color = "#4A3F30"}
+              >{label}</button>
             ))}
           </div>
 
+          {/* Varieties */}
           <div>
-            <h4
-              style={{
-                fontSize: 10,
-                fontWeight: 800,
-                color: "#d4890a",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                marginBottom: 18,
+            <h4 style={{ fontSize: 10, fontWeight: 600, color: "#C8960C", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 20 }}>
+              Varieties
+            </h4>
+            {["Sindhri", "White Chaunsa", "Black Chaunsa", "Anwar Ratol"].map(v => (
+              <button key={v} onClick={() => go("products")} style={{
+                display: "block", background: "none", border: "none", cursor: "pointer",
+                color: "#4A3F30", fontSize: 13, padding: "5px 0",
+                fontFamily: "inherit", transition: "color 0.2s",
+                textAlign: "left",
               }}
-            >
-              Rabta
+                onMouseEnter={e => e.currentTarget.style.color = "#C8960C"}
+                onMouseLeave={e => e.currentTarget.style.color = "#4A3F30"}
+              >{v}</button>
+            ))}
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 style={{ fontSize: 10, fontWeight: 600, color: "#C8960C", letterSpacing: "0.14em", textTransform: "uppercase", marginBottom: 20 }}>
+              Get in Touch
             </h4>
             {[
-              ["📍", "Multan, Punjab, Pakistan"],
-              ["📱", "0305-7860083"],
-              ["📧", "info@multanimangoes.pk"],
-              ["🕐", "24/7 WhatsApp Support"],
-              ["🚚", "Poora Pakistan Delivery"],
-            ].map(([ic, v]) => (
-              <p
-                key={v}
-                style={{ color: "#6b5438", fontSize: 12, padding: "4px 0" }}
-              >
-                {ic} {v}
-              </p>
+              { icon: "📍", label: "Location", value: "Multan, Punjab, Pakistan" },
+              { icon: "📱", label: "WhatsApp", value: "0305-7860083" },
+              { icon: "📧", label: "Email", value: "info@multanimangoes.pk" },
+              { icon: "🚚", label: "Delivery", value: "Nationwide — 24 to 48 hrs" },
+            ].map(({ icon, label, value }) => (
+              <div key={label} style={{ marginBottom: 12 }}>
+                <p style={{ fontSize: 9, fontWeight: 600, color: "#3A3020", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 2 }}>
+                  {label}
+                </p>
+                <p style={{ color: "#4A3F30", fontSize: 13 }}>{value}</p>
+              </div>
             ))}
           </div>
         </div>
 
-        <div
-          style={{
-            paddingTop: 24,
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "space-between",
-            alignItems: "center",
-            gap: 12,
-          }}
-        >
-          <p style={{ color: "#4a3520", fontSize: 12 }}>
-            © 2025 Multani Mangoes. Tamam huqooq mahfooz hain. 🥭
+        {/* Bottom bar */}
+        <div style={{
+          paddingTop: 24,
+          display: "flex", flexWrap: "wrap",
+          justifyContent: "space-between", alignItems: "center", gap: 12,
+        }}>
+          <p style={{ color: "#2A2218", fontSize: 12 }}>
+            © 2025 Multani Mangoes. All rights reserved.
           </p>
-          <div style={{ display: "flex", gap: 20 }}>
-            {["🌐 Facebook", "📷 Instagram", "💬 WhatsApp"].map((s) => (
-              <a
-                key={s}
-                href="#"
-                style={{
-                  color: "#4a3520",
-                  fontSize: 12,
-                  textDecoration: "none",
-                  transition: "color 0.2s",
-                }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#d4890a")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#4a3520")}
-              >
-                {s}
-              </a>
+          <div style={{ display: "flex", gap: 24 }}>
+            {[["Facebook", "#"], ["Instagram", "#"], ["WhatsApp", `https://wa.me/923001234567`]].map(([name, href]) => (
+              <a key={name} href={href} target="_blank" rel="noreferrer" style={{
+                color: "#2A2218", fontSize: 12, textDecoration: "none",
+                transition: "color 0.2s",
+              }}
+                onMouseEnter={e => e.currentTarget.style.color = "#C8960C"}
+                onMouseLeave={e => e.currentTarget.style.color = "#2A2218"}
+              >{name}</a>
             ))}
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 900px) {
+          .footer-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        @media (max-width: 600px) {
+          .footer-grid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
     </footer>
   );
 }

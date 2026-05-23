@@ -1,7 +1,15 @@
 import { useState } from "react";
 
 function Stars({ n }) {
-  return <div style={{ display: "flex", gap: 2 }}>{[...Array(n)].map((_, i) => <span key={i} style={{ color: "#f59e0b", fontSize: 13 }}>★</span>)}</div>;
+  return (
+    <div style={{ display: "flex", gap: 3 }}>
+      {[...Array(5)].map((_, i) => (
+        <svg key={i} width="13" height="13" viewBox="0 0 24 24" fill={i < n ? "#C8960C" : "#E5DDD0"}>
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      ))}
+    </div>
+  );
 }
 
 export default function ProductCard({ p, i, addToCart }) {
@@ -11,7 +19,7 @@ export default function ProductCard({ p, i, addToCart }) {
   const handleAdd = () => {
     addToCart(p);
     setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    setTimeout(() => setAdded(false), 2200);
   };
 
   return (
@@ -19,64 +27,127 @@ export default function ProductCard({ p, i, addToCart }) {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
-        background: "#fff", borderRadius: 24, overflow: "hidden", cursor: "pointer",
-        boxShadow: hover ? "0 24px 60px rgba(0,0,0,0.16)" : "0 4px 20px rgba(0,0,0,0.07)",
-        transform: hover ? "translateY(-10px) scale(1.015)" : "translateY(0) scale(1)",
-        transition: "all 0.45s cubic-bezier(0.34,1.56,0.64,1)",
-        animation: `fadeUp 0.6s ease-out ${i * 0.1}s both`,
-        border: `1px solid ${p.accent}22`,
+        background: "#fff",
+        borderRadius: 20,
+        overflow: "hidden",
+        cursor: "pointer",
+        border: "1px solid rgba(200,150,12,0.12)",
+        boxShadow: hover ? "0 20px 56px rgba(13,11,8,0.14)" : "0 2px 12px rgba(13,11,8,0.06)",
+        transform: hover ? "translateY(-6px)" : "translateY(0)",
+        transition: "all 0.38s cubic-bezier(0.4, 0, 0.2, 1)",
+        animation: `fadeUp 0.6s ease-out ${i * 0.08}s both`,
       }}>
+
       {/* Image */}
-      <div style={{ position: "relative", height: 220, overflow: "hidden" }}>
-        <img src={p.image} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.7s ease", transform: hover ? "scale(1.1)" : "scale(1)" }} />
-        <div style={{ position: "absolute", inset: 0, background: hover ? `linear-gradient(to top,${p.accent}cc,transparent 55%)` : `linear-gradient(to top,${p.accent}44,transparent 55%)`, transition: "all 0.4s" }} />
+      <div style={{ position: "relative", height: 230, overflow: "hidden" }}>
+        <img src={p.image} alt={p.name} style={{
+          width: "100%", height: "100%", objectFit: "cover",
+          transition: "transform 0.6s ease",
+          transform: hover ? "scale(1.06)" : "scale(1)",
+        }} />
+        {/* Subtle gradient */}
+        <div style={{
+          position: "absolute", inset: 0,
+          background: "linear-gradient(to top, rgba(13,11,8,0.5) 0%, transparent 50%)",
+        }} />
+
         {/* Badge */}
-        <div style={{ position: "absolute", top: 12, left: 12 }}>
-          <span style={{ padding: "5px 12px", borderRadius: 50, fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase", color: "#fff", background: p.badgeColor, boxShadow: `0 4px 12px ${p.badgeColor}55` }}>{p.badge}</span>
+        <div style={{ position: "absolute", top: 14, left: 14 }}>
+          <span style={{
+            padding: "5px 12px", borderRadius: 100,
+            fontSize: 9, fontWeight: 700, letterSpacing: "0.12em",
+            textTransform: "uppercase", color: "#fff",
+            background: p.badgeColor,
+          }}>{p.badge}</span>
         </div>
-        <div style={{ position: "absolute", top: 10, right: 12, fontSize: 28, transform: hover ? "scale(1.2) rotate(-10deg)" : "scale(1)", transition: "all 0.35s" }}>{p.emoji}</div>
+
+        {/* Urdu name on image */}
+        <div style={{
+          position: "absolute", bottom: 14, left: 14, right: 14,
+          display: "flex", justifyContent: "space-between", alignItems: "flex-end",
+        }}>
+          <h3 style={{
+            fontFamily: "'Cormorant Garamond', Georgia, serif",
+            fontSize: 22, fontWeight: 600, color: "#fff",
+            lineHeight: 1.1,
+            textShadow: "0 2px 8px rgba(0,0,0,0.3)",
+          }}>{p.name}</h3>
+          <span style={{
+            fontFamily: "Georgia, serif", direction: "rtl",
+            fontSize: 13, color: "rgba(255,255,255,0.8)",
+            fontStyle: "italic",
+          }}>{p.urdu}</span>
+        </div>
       </div>
 
       {/* Content */}
       <div style={{ padding: "18px 20px 20px" }}>
-        <p style={{ fontFamily: "Georgia,serif", direction: "rtl", fontSize: 12, color: "#8a7155", marginBottom: 4, textAlign: "right" }}>{p.urdu}</p>
-        <h3 style={{ fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: 22, fontWeight: 700, color: "#1a1106", marginBottom: 4 }}>{p.name}</h3>
-        <Stars n={p.stars} />
+        {/* Stars + origin */}
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+          <Stars n={p.stars} />
+          <span style={{ fontSize: 11, color: "#7A6A52", display: "flex", alignItems: "center", gap: 4 }}>
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            {p.origin}
+          </span>
+        </div>
 
-        <p style={{ fontSize: 12, color: "#6b5438", lineHeight: 1.7, marginTop: 10, marginBottom: 12, display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{p.desc}</p>
+        <p style={{ fontSize: 13, color: "#7A6A52", lineHeight: 1.7, marginBottom: 14 }}>
+          {p.descEn}
+        </p>
 
-        {/* Meta grid */}
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 14 }}>
-          {[{ l: "📍 Origin", v: p.origin }, { l: "🌤️ Season", v: p.season }, { l: "😋 Taste", v: p.taste }, { l: "📦 Box", v: p.weight }].map(it => (
-            <div key={it.l} style={{ padding: "8px 10px", borderRadius: 10, background: p.bg, border: `1px solid ${p.accent}22` }}>
-              <p style={{ fontSize: 9, color: "#8a7155", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 2 }}>{it.l}</p>
-              <p style={{ fontSize: 11, fontWeight: 700, color: "#2c1a06" }}>{it.v}</p>
+        {/* Two key specs */}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 16 }}>
+          {[{ l: "Season", v: p.season }, { l: "Taste Profile", v: p.taste }].map(it => (
+            <div key={it.l} style={{
+              padding: "9px 12px", borderRadius: 10,
+              background: "#FAF7F2",
+              border: "1px solid rgba(200,150,12,0.10)",
+            }}>
+              <p style={{ fontSize: 9, color: "#B0A090", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 3 }}>{it.l}</p>
+              <p style={{ fontSize: 12, fontWeight: 600, color: "#2A2218" }}>{it.v}</p>
             </div>
           ))}
         </div>
 
-        {/* Price */}
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: 12, borderTop: "1px solid #f0e8d8", marginBottom: 14 }}>
-          {p.price ? (
-            <div>
-              <span style={{ fontSize: 24, fontWeight: 900, color: p.accent, fontFamily: "'Cormorant Garamond',serif" }}>Rs. {p.price.toLocaleString()}</span>
-              <span style={{ fontSize: 11, color: "#8a7155", marginLeft: 4 }}>/ 8kg</span>
-            </div>
-          ) : (
-            <span style={{ fontSize: 13, fontWeight: 700, color: "#8a7155" }}>Price on Request</span>
-          )}
-        </div>
-
-        <button onClick={handleAdd} style={{
-          width: "100%", padding: "13px", borderRadius: 14, border: "none", cursor: "pointer",
-          fontFamily: "inherit", fontWeight: 800, fontSize: 13, color: "#fff",
-          background: added ? "linear-gradient(135deg,#10b981,#059669)" : `linear-gradient(135deg,${p.accent},${p.badgeColor})`,
-          transform: added ? "scale(0.97)" : "scale(1)",
-          boxShadow: added ? "0 4px 16px rgba(16,185,129,0.4)" : `0 4px 16px ${p.accent}44`,
-          transition: "all 0.3s ease",
+        {/* Price + CTA */}
+        <div style={{
+          display: "flex", justifyContent: "space-between", alignItems: "center",
+          paddingTop: 14, borderTop: "1px solid #F2EDE4",
+          gap: 12,
         }}>
-          {added ? "✓ Cart mein Shamil!" : "🛒 Cart mein Daalo"}
-        </button>
+          <div>
+            {p.price ? (
+              <>
+                <span style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontSize: 26, fontWeight: 700, color: "#C8960C",
+                }}>Rs. {p.price.toLocaleString()}</span>
+                <span style={{ fontSize: 11, color: "#B0A090", marginLeft: 5 }}>/ 8kg box</span>
+              </>
+            ) : (
+              <span style={{ fontSize: 13, fontWeight: 600, color: "#7A6A52" }}>Price on request</span>
+            )}
+          </div>
+
+          <button onClick={handleAdd} style={{
+            padding: "10px 18px", borderRadius: 10, border: "none", cursor: "pointer",
+            fontFamily: "inherit", fontWeight: 600, fontSize: 12, color: "#fff",
+            background: added ? "#16A34A" : "#C8960C",
+            transition: "all 0.28s ease",
+            transform: added ? "scale(0.97)" : "scale(1)",
+            whiteSpace: "nowrap",
+          }}
+            onMouseEnter={e => { if (!added) e.currentTarget.style.background = "#9A7209"; }}
+            onMouseLeave={e => { if (!added) e.currentTarget.style.background = "#C8960C"; }}
+          >
+            {added ? (
+              <span style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                Added
+              </span>
+            ) : "Add to Cart"}
+          </button>
+        </div>
       </div>
     </div>
   );
